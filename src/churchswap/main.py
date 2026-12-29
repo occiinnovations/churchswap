@@ -1,6 +1,6 @@
 import os
 from dotenv import load_dotenv
-from fastapi import FastAPI
+from fastapi import FastAPI, BackgroundTasks
 import uvicorn
 from .CS_controls import CHURCHSWAP_CONTROLS
 
@@ -13,9 +13,10 @@ API_PORT = int(os.getenv("API_PORT", 8001))
 
 
 @app.post("/off")
-async def shutdown():
+async def shutdown(background_tasks: BackgroundTasks):
     import sys
-    sys.exit(0)
+    background_tasks.add_task(sys.exit, 0)
+    return "ok"
 
 
 @app.post("/command/{command}")

@@ -11,3 +11,12 @@ ENV/
 
 .vscode/
 .idea/
+
+churchswap.egg-info
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+*.csv
+camera_state.json
+.DS_Store

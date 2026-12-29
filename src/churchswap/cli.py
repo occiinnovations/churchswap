@@ -1,6 +1,6 @@
 import sys
 import requests
-from config import load_current_config, edit_config_cli
+from .config import load_current_config, edit_config_cli
 
 
 def hub():
@@ -11,7 +11,7 @@ def hub():
     config = load_current_config()
 
     if command == "on":
-        from main import app
+        from .main import app
         import uvicorn
         uvicorn.run(app, host=config["API_HOST"], port=int(config["API_PORT"]))
 

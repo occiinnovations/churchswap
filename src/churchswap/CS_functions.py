@@ -1,7 +1,7 @@
 import cv2
 import threading
 import time
-from config import save_config
+from .config import save_config
 
 camera = None
 display_thread = None
