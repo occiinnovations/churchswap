@@ -1,39 +1,87 @@
 # ChurchSwap
 
-Churchswap is a FastAPI system for camera control via OpenCV and YOLO. Combining with [Nodary](https://github.com/occiinnovations/nodary).
+FastAPI service for controlling camera capture and display. Designed as an independent module that integrates with [Nodary](https://github.com/occiinnovations/nodary).
 
-Using YOLOv8 computer vision, it monitors a podium area via an input source such as OBS or an ATEM. When someone is at the podium, the system keeps the focused camera view active. When the podium zone is empty, it automatically switches to an alternative source or a sub-source.
+## How It Works
 
-I'd define a sub-source as switching sources within OBS instead of switching from OBS to ATEM, for example.
+ChurchSwap runs a FastAPI server that accepts commands and manages camera state. Commands come via CLI or HTTP. The server tracks camera and display state in `~/.churchswap/.env`.
 
-This enables seamless, hands-free camera management for livestreaming without requiring a dedicated operator to manually switch between views.
+## File Structure
 
-## Commands
-
-- `on` — open camera
-- `off` — close camera
-- `detect` — start display
-- `nodetect` — stop display
-
-## Setup
-
-```bash
-pip install -r requirements.txt
+```
+src/churchswap/
+├── main.py              # FastAPI server + endpoints
+├── cli.py               # CLI entry points (hub, cam, window)
+├── CS_controls.py       # Command dict mapping
+├── CS_functions.py      # Camera/display logic
+├── config.py            # Config management
+└── __init__.py
 ```
 
-## CLI
+## Install
 
-```bash
-python -m src.cli on       # start server
-python -m src.cli off      # stop server
-python -m src.cli config   # edit config
+```
+pip install -e .
 ```
 
-## Direct
+## Usage
 
-```bash
-python -m src.main         # start server directly
-python test.py             # test client
+Start server:
+
+```
+cswap-hub on
 ```
 
-Config: `~/.churchswap/.env`
+Then in another terminal:
+
+```
+cswap-cam on            # open camera
+cswap-window on         # start display
+cswap-window off        # stop display
+cswap-cam off           # close camera
+cswap-hub off           # stop server
+```
+
+Edit config:
+
+```
+cswap-hub config
+```
+
+## HTTP
+
+```
+POST /command/on         # open camera
+POST /command/off        # close camera
+POST /command/detect     # show display
+POST /command/nodetect   # hide display
+POST /off                # shutdown
+```
+
+## Configuration
+
+Config file: `~/.churchswap/.env`
+
+```
+API_HOST=0.0.0.0
+API_PORT=8001
+CAMERA_OPEN=false
+DISPLAY_ACTIVE=false
+```
+
+Edit with `cswap-hub config`
+
+## Design Pattern
+
+Commands map to functions via a control dictionary:
+
+```python
+CHURCHSWAP_CONTROLS = {
+    "on": [open_cv, "open_cv"],
+    "off": [close_cv, "close_cv"],
+    "detect": [start_display, "start_display"],
+    "nodetect": [stop_display, "stop_display"],
+}
+```
+
+The server receives a command string, looks it up in the dict, and executes the corresponding function.
