@@ -12,6 +12,12 @@ API_HOST = os.getenv("API_HOST", "0.0.0.0")
 API_PORT = int(os.getenv("API_PORT", 8001))
 
 
+@app.post("/off")
+async def shutdown():
+    import sys
+    sys.exit(0)
+
+
 @app.post("/command/{command}")
 async def handle_command(command: str):
     command = command.lower()
