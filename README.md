@@ -8,7 +8,7 @@ ChurchSwap runs a FastAPI server that accepts commands and manages camera state.
 
 ## File Structure
 
-```
+```txt
 src/churchswap/
 ├── main.py              # FastAPI server + endpoints
 ├── cli.py               # CLI entry points (hub, cam, window)
@@ -20,7 +20,7 @@ src/churchswap/
 
 ## Install
 
-```
+```bash
 pip install -e .
 ```
 
@@ -28,13 +28,13 @@ pip install -e .
 
 Start server:
 
-```
+```bash
 cswap-hub on
 ```
 
 Then in another terminal:
 
-```
+```bash
 cswap-cam on            # open camera
 cswap-window on         # start display
 cswap-window off        # stop display
@@ -44,13 +44,13 @@ cswap-hub off           # stop server
 
 Edit config:
 
-```
+```bash
 cswap-hub config
 ```
 
 ## HTTP
 
-```
+```python
 POST /command/on         # open camera
 POST /command/off        # close camera
 POST /command/detect     # show display
@@ -62,7 +62,7 @@ POST /off                # shutdown
 
 Config file: `~/.churchswap/.env`
 
-```
+```env
 API_HOST=0.0.0.0
 API_PORT=8001
 CAMERA_OPEN=false
