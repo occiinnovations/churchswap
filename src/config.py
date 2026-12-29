@@ -17,10 +17,12 @@ DEFAULTS = {
 def load_current_config():
     if not os.path.exists(CONFIG_FILE):
         save_config(DEFAULTS)
+
     load_dotenv(CONFIG_FILE, override=True)
     for key in DEFAULTS.keys():
         if os.getenv(key) is None:
             set_key(CONFIG_FILE, key, DEFAULTS[key])
+
     result = {}
     for key in DEFAULTS.keys():
         result[key] = os.getenv(key, DEFAULTS[key])
