@@ -1,51 +1,27 @@
-import time
+import os
+from dotenv import load_dotenv
+from fastapi import FastAPI
+import uvicorn
+from .CS_controls import CHURCHSWAP_CONTROLS
 
-import cv2
-import numpy as np
-from ultralytics import YOLO
+load_dotenv()
 
-my_stream0 = cv2.VideoCapture(0, cv2.CAP_DSHOW)
-my_stream1 = cv2.VideoCapture(1, cv2.CAP_DSHOW)
+app = FastAPI()
 
-model = YOLO("models/yolov8n.pt")
-
-selected = "0"  # default
-
-while True:
-    ret1, frame1 = my_stream1.read()
-    ret0, frame0 = my_stream0.read()
-
-    the_key = cv2.waitKey(1) & 0xFF
-
-    the_dict = {
-        "0": frame0,
-        "1": frame1,
-        "q": "end"
-    }
-
-    for a_key in the_dict.keys():
-        if the_key == ord(a_key):
-            selected = a_key
-
-    if selected == "q":
-        break
-
-    results = model(the_dict[selected])
-    humans = results[0].boxes.cls.tolist()
-
-    if 0 not in humans:
-        selected = "1"
-
-    anno_frame = results[0].plot()
-
-    cv2.imshow("my frame", anno_frame)
-
-    if selected == "q":
-        break
+API_HOST = os.getenv("API_HOST", "0.0.0.0")
+API_PORT = int(os.getenv("API_PORT", 8001))
 
 
-print("simulation over")
+@app.post("/command/{command}")
+async def handle_command(command: str):
+    command = command.lower()
+    if command not in CHURCHSWAP_CONTROLS:
+        return "Unknown command"
 
-my_stream0.release()
-my_stream1.release()
-cv2.destroyAllWindows()
+    action = CHURCHSWAP_CONTROLS[command][0]
+    result = action()
+    return result if result else "Success"
+
+
+if __name__ == "__main__":
+    uvicorn.run(app, host=API_HOST, port=API_PORT)
