@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project]
+name = "churchswap"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "opencv-python",
+    "numpy",
+    "ultralytics",
+    "python-dotenv",
+    "requests",
+    "pydantic",
+]
+
+[project.scripts]
+cswap-hub = "churchswap.cli:hub"
+cswap-cam = "churchswap.cli:cam"
+cswap-window = "churchswap.cli:window"
