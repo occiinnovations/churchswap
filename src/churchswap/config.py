@@ -11,6 +11,9 @@ DEFAULTS = {
     "API_PORT": "8001",
     "CAMERA_OPEN": "false",
     "DISPLAY_ACTIVE": "false",
+    "YOLO_ACTIVE": "false",
+    "YOLO_CLASSES": "person",
+    "YOLO_MODEL": "models/yolov8n.pt",
 }
 
 
