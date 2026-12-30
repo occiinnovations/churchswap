@@ -12,6 +12,7 @@ def open_camera(index):
     backend = cv2.CAP_DSHOW if sys.platform == "win32" else cv2.CAP_ANY
     return cv2.VideoCapture(index, backend)
 
+
 camera = None
 display_thread = None
 display_event = threading.Event()
@@ -25,13 +26,13 @@ miss_frames = 0
 
 
 def display_loop():
-    global camera
     while display_event.is_set() and camera is not None:
         try:
             ret, frame = camera.read()
             if ret:
                 if detect_event.is_set():
-                    results = model(frame, classes=detect_classes, verbose=False)
+                    results = model(
+                        frame, classes=detect_classes, verbose=False)
                     if swap_event.is_set():
                         check_swap(results[0])
                     frame = results[0].plot()
@@ -66,7 +67,7 @@ def open_cv():
 
 
 def start_display():
-    global camera, display_thread, display_event
+    global display_thread
     if camera is None:
         return "Camera not open"
     if display_event.is_set():
@@ -79,7 +80,6 @@ def start_display():
 
 
 def stop_display():
-    global display_event
     if display_event.is_set():
         display_event.clear()
         save_config({"DISPLAY_ACTIVE": "false"})
@@ -93,7 +93,8 @@ def start_detect():
         return "Detection already active"
     config = load_current_config()
     model = YOLO(config["YOLO_MODEL"])
-    wanted = [name.strip() for name in config["YOLO_CLASSES"].split(",")] + [config["SWAP_TARGET"]]
+    wanted = [name.strip() for name in config["YOLO_CLASSES"].split(
+        ",")] + [config["SWAP_TARGET"]]
     detect_classes = [i for i, name in model.names.items() if name in wanted]
     detect_event.set()
     save_config({"YOLO_ACTIVE": "true"})
@@ -139,13 +140,14 @@ def stop_swap():
 
 
 def close_cv():
-    global camera, display_event
+    global camera
     if camera is not None:
         display_event.clear()
         detect_event.clear()
         swap_event.clear()
         camera.release()
         camera = None
-        save_config({"CAMERA_OPEN": "false", "DISPLAY_ACTIVE": "false", "YOLO_ACTIVE": "false", "SWAP_ACTIVE": "false"})
+        save_config({"CAMERA_OPEN": "false", "DISPLAY_ACTIVE": "false",
+                    "YOLO_ACTIVE": "false", "SWAP_ACTIVE": "false"})
         return "Success"
     return "Already closed"
