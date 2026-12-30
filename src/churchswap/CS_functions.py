@@ -1,10 +1,16 @@
 import cv2
+import sys
 import threading
 import time
 from ultralytics import YOLO
 from .config import save_config, load_current_config
 
 SWAP_MISS_FRAMES = 30
+
+
+def open_camera(index):
+    backend = cv2.CAP_DSHOW if sys.platform == "win32" else cv2.CAP_ANY
+    return cv2.VideoCapture(index, backend)
 
 camera = None
 display_thread = None
@@ -45,7 +51,7 @@ def check_swap(result):
     if miss_frames < SWAP_MISS_FRAMES:
         return
     camera.release()
-    camera = cv2.VideoCapture(swap_camera_index, cv2.CAP_DSHOW)
+    camera = open_camera(swap_camera_index)
     stop_detect()
     stop_swap()
 
@@ -53,7 +59,7 @@ def check_swap(result):
 def open_cv():
     global camera
     if camera is None:
-        camera = cv2.VideoCapture(0, cv2.CAP_DSHOW)
+        camera = open_camera(0)
         save_config({"CAMERA_OPEN": "true"})
         return "Success"
     return "Already open"
