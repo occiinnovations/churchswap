@@ -13,7 +13,7 @@ DEFAULTS = {
     "DISPLAY_ACTIVE": "false",
     "YOLO_ACTIVE": "false",
     "YOLO_CLASSES": "person",
-    "YOLO_MODEL": str(Path(__file__).resolve().parent.parent / "models" / "yolov8n.pt"),
+    "YOLO_MODEL": str(Path(__file__).resolve().parent / "models" / "yolov8n.pt"),
     "SWAP_ACTIVE": "false",
     "SWAP_TARGET": "person",
     "SWAP_CAMERA": "1",
