@@ -30,7 +30,7 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/occiinnovations/ChurchSwap"
+Repository = "https://github.com/occiinnovations/churchswap"
 
 [project.scripts]
 cswap-hub = "churchswap.cli:hub"
