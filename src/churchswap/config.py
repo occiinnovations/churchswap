@@ -14,6 +14,9 @@ DEFAULTS = {
     "YOLO_ACTIVE": "false",
     "YOLO_CLASSES": "person",
     "YOLO_MODEL": "models/yolov8n.pt",
+    "SWAP_ACTIVE": "false",
+    "SWAP_TARGET": "person",
+    "SWAP_CAMERA": "1",
 }
 
 

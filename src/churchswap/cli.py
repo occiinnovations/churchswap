@@ -85,5 +85,25 @@ def detect():
             pass
 
 
+def swap():
+    if len(sys.argv) < 2:
+        return
+
+    command = sys.argv[1].lower()
+    config = load_current_config()
+
+    if command == "on":
+        try:
+            requests.post(f"http://localhost:{config['API_PORT']}/command/swap_on")
+        except:
+            pass
+
+    elif command == "off":
+        try:
+            requests.post(f"http://localhost:{config['API_PORT']}/command/swap_off")
+        except:
+            pass
+
+
 if __name__ == "__main__":
     pass
