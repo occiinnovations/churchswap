@@ -11,6 +11,9 @@ where = ["src"]
 [project]
 name = "churchswap"
 version = "0.1.0"
+description = "FastAPI camera control with OpenCV and YOLO detection for church livestreaming."
+readme = "README.md"
+license = {file = "LICENSE"}
 requires-python = ">=3.11"
 dependencies = [
     "fastapi",
@@ -22,6 +25,9 @@ dependencies = [
     "requests",
     "pydantic",
 ]
+
+[project.urls]
+Repository = "https://github.com/occiinnovations/ChurchSwap"
 
 [project.scripts]
 cswap-hub = "churchswap.cli:hub"
