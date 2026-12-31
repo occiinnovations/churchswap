@@ -23,7 +23,7 @@ The YOLO model lives in `src/models/yolov8n.pt`.
 ## Install
 
 ```bash
-pip install -e .
+pip install churchswap
 ```
 
 ## Usage
